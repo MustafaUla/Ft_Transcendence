@@ -1,0 +1,64 @@
+@import "tailwindcss";
+/* Sidebar Nav Item Base Styles */
+.sidebar-nav-item {
+    display: flex; 
+    justify-content: center; /* Ortala */
+    align-items: center; 
+    width: 100%; /* Tam genişliği kapla */
+    padding: 0.75rem 0; /* Dikey boşluk, yatay boşluk kaldırıldı */
+    border-radius: 0.75rem; 
+    color: #E0E0E0; /* text-gray-200 */
+    transition: all 0.2s ease-in-out;
+    position: relative; /* Aktif gösterge için */
+    cursor: pointer; /* Buton ve linklerde imleç */
+    border: none; /* Buton için varsayılan border'ı kaldır */
+    background: none; /* Buton için varsayılan arka planı kaldır */
+}
+
+/* Hover Effect for Nav Items */
+.sidebar-nav-item:hover {
+    color: #C084FC; /* text-purple-400 */
+    background-color: rgba(68, 48, 100, 0.3); /* bg-purple-900/30 */
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.4); /* purple glow */
+    transform: scale(1.05); /* İkon hafifçe büyüsün */
+}
+
+/* Active State for Nav Items (managed by JS) */
+.sidebar-nav-item.active {
+    color: #EC4899; /* text-pink-500 */
+    background-color: rgba(236, 72, 153, 0.15); /* bg-pink-500/15, daha hafif */
+    font-weight: bold; /* İkonun ağırlığı */
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.6); /* pink glow */
+    transform: scale(1.1); /* Aktif ikon daha belirgin büyüsün */
+}
+.sidebar-nav-item.active::before { /* Aktif gösterge çubuğu */
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px; /* Çubuğun kalınlığı */
+    background-color: #EC4899; /* pink-500 */
+    border-radius: 0 4px 4px 0;
+}
+/* Ensure icon colors apply on active */
+.sidebar-nav-item.active svg {
+    color: #EC4899; /* pink-500 */
+}
+/* Title attribute'i için tooltip stili */
+[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    left: calc(100% + 10px); /* Sağda, sidebar'dan biraz uzakta */
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #333; /* Koyu arka plan */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    font-size: 0.75rem; /* text-xs */
+    z-index: 100;
+    pointer-events: none; /* Mouse olaylarını geçirme */
+    opacity: 0.9;
+}

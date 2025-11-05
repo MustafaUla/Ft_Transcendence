@@ -1,0 +1,45 @@
+services:
+  frontend:
+    build: ./front-end
+    ports:
+      - "5173:5173"
+    volumes:
+      - /app/node_modules
+    networks:
+      - transcendence
+    env_file:
+      - ./.env
+
+  nginx:
+    build: ./nginx
+    container_name: transcendenc-nginx
+    ports:
+      - "8443:8443"
+    depends_on:
+      - frontend
+    networks:
+      - transcendence
+
+  backend:
+    build:
+      context: ./back-end
+    expose:
+      - "3000"
+    networks:
+      - transcendence
+
+  game:
+    build:
+      context: ./game
+    ports:
+      - "4380:4380"
+    volumes:
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    networks:
+      - transcendence
+
+networks:
+  transcendence:
+    driver: bridge

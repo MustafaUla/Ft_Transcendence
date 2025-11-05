@@ -1,0 +1,11 @@
+export { LoginPage } from './auth/login';
+export { SignUpPage } from './auth/signup';
+export { ForgotPassPage } from './auth/forgotpass';
+export { DashboardPage } from './dashboard';
+export { ProfileViewPage } from './profile';
+export { MessagePage } from './chat';
+export { FriendsPage } from './friends';
+export { SettingsPage } from './settings';
+export { TwoFaPage } from './auth/twofactory'
+export { LocalTournamentPage } from './game/tournaments/localPage'
+export { Game } from './game/game'
